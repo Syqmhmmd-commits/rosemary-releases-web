@@ -1,242 +1,138 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eclipse Releases — Kernel & Recovery Hub</title>
+  <title>Eclipse Releases — Rosemary Kernel & Recovery Archive</title>
+  <meta name="description" content="Custom kernel and recovery archive for Redmi Note 10S / POCO M5s (rosemary / maltose / secret) with SHA256 checksums." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Eclipse Releases — Rosemary Kernel & Recovery Archive" />
+  <meta property="og:description" content="Download verified custom kernels and recoveries for Redmi Note 10S / POCO M5s (rosemary) with SHA256 verification." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b1120' stroke='%2338bdf8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
           colors: {
-            surface: '#0d1117',
-            card: '#161b22',
-            border: '#30363d',
-            accent: '#58a6ff'
+            surface: 'rgba(17, 22, 37, 0.72)',
+            border: 'rgba(148, 163, 184, 0.14)',
           }
         }
       }
     };
   </script>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body class="bg-surface text-gray-200 min-h-screen font-sans antialiased selection:bg-blue-500/30">
-  <!-- Header -->
-  <header class="border-b border-border bg-card/80 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2.5">
-          <span class="inline-block w-3 h-3 rounded-full bg-blue-500 shadow-[0_0_12px_#3b82f6]"></span>
-          <h1 id="site-title" class="text-xl font-bold tracking-tight text-white">Eclipse Releases</h1>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+  <div class="eclipse-orb fixed -top-32 left-1/2 w-[620px] h-[320px] rounded-full bg-gradient-to-r from-blue-600/25 via-cyan-500/20 to-indigo-600/25 blur-3xl pointer-events-none z-0"></div>
+
+  <header class="sm:sticky top-0 z-30 border-b border-border bg-[#06080f]/80 backdrop-blur-xl">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/10 border border-blue-400/30 shadow-inner">
+          <span class="absolute inline-flex h-3 w-3 rounded-full bg-sky-400 opacity-75 animate-ping"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-sky-400 shadow-[0_0_12px_#38bdf8]"></span>
         </div>
-        <p id="site-tagline" class="text-xs sm:text-sm text-gray-400 mt-0.5"></p>
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h1 id="brand-name" class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-300 bg-clip-text text-transparent">
+              Eclipse Releases
+            </h1>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-400/20">
+              rosemary
+            </span>
+          </div>
+          <p id="brand-tagline" class="text-xs sm:text-sm text-slate-400 mt-0.5">
+            Custom Kernel &amp; Recovery Archive for Redmi Note 10S / POCO M5s
+          </p>
+        </div>
       </div>
-      <div class="flex items-center gap-2 text-sm">
-        <a id="github-link" href="#" target="_blank" rel="noopener"
-           class="px-3 py-1.5 rounded-lg bg-surface border border-border hover:border-gray-500 transition">
+
+      <div class="flex items-center gap-2.5 self-start sm:self-auto">
+        <a id="github-link" href="#" target="_blank" rel="noopener noreferrer"
+           class="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/80 hover:bg-slate-800 border border-border hover:border-slate-600 text-slate-200 transition-all duration-200">
+          <svg class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           GitHub
         </a>
-        <a id="telegram-link" href="#" target="_blank" rel="noopener"
-           class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30 hover:bg-blue-600/30 transition">
+        <a id="telegram-link" href="#" target="_blank" rel="noopener noreferrer"
+           class="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 hover:border-sky-400/60 text-sky-300 transition-all duration-200">
+          <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
           Telegram
         </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
-    <!-- Warning Banner -->
-    <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200 flex items-start gap-3">
-      <span class="text-lg leading-none">⚠️</span>
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-7 space-y-6">
+    <div class="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent p-4 backdrop-blur-md flex items-start gap-3.5 shadow-lg shadow-amber-950/10">
+      <div class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-500/20 text-amber-400">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+      </div>
       <div>
-        <p class="font-semibold text-amber-300">Important Flashing Notice</p>
-        <p id="warning-text" class="mt-1 text-amber-200/90 leading-relaxed"></p>
+        <h2 class="text-xs sm:text-sm font-semibold text-amber-300 tracking-wide uppercase">Important Flashing Notice</h2>
+        <p id="warning-banner-text" class="text-xs sm:text-sm text-amber-100/85 mt-1 leading-relaxed"></p>
       </div>
     </div>
 
-    <!-- Filter & Search Bar -->
-    <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
-      <div class="inline-flex rounded-lg bg-card p-1 border border-border self-start" role="group">
-        <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-md text-sm font-medium bg-blue-600 text-white transition">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div id="filter-tabs" class="relative inline-flex items-center p-1 rounded-xl bg-slate-900/90 border border-border backdrop-blur-md self-start">
+        <div id="tab-indicator" class="absolute top-1 bottom-1 left-1 rounded-lg bg-gradient-to-r from-blue-600 to-sky-500 shadow-md shadow-blue-500/30"></div>
+        <button type="button" data-filter="all" aria-pressed="true" class="filter-btn relative z-10 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-white transition-colors">
           All (<span id="count-all">0</span>)
         </button>
-        <button data-filter="kernel" class="filter-btn px-3.5 py-1.5 rounded-md text-sm font-medium text-gray-400 hover:text-white transition">
+        <button type="button" data-filter="kernel" aria-pressed="false" class="filter-btn relative z-10 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-colors">
           Kernel (<span id="count-kernel">0</span>)
         </button>
-        <button data-filter="recovery" class="filter-btn px-3.5 py-1.5 rounded-md text-sm font-medium text-gray-400 hover:text-white transition">
+        <button type="button" data-filter="recovery" aria-pressed="false" class="filter-btn relative z-10 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-colors">
           Recovery (<span id="count-recovery">0</span>)
         </button>
       </div>
 
-      <input id="search-input" type="text" placeholder="Cari versi, fitur (2.20 GHz, LTO, BBR, OFox, PBRP)..."
-             class="w-full sm:w-80 px-3.5 py-2 rounded-lg bg-card border border-border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500" />
+      <div class="relative w-full md:w-80 group">
+        <svg class="w-4 h-4 text-slate-400 group-focus-within:text-sky-400 transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" type="text" placeholder="Search version, feature (2.20 GHz, LTO, OFox...)"
+               class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-900/80 border border-border focus:border-sky-500/60 focus:ring-2 focus:ring-sky-500/20 text-xs sm:text-sm text-slate-100 placeholder-slate-400 outline-none backdrop-blur-md transition-all" />
+        <button id="clear-search" type="button" aria-label="Clear search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-xs px-1">✕</button>
+      </div>
     </div>
 
-    <!-- Releases List -->
     <section id="releases-container" class="space-y-4"></section>
 
-    <!-- Flashing Guide -->
-    <section class="rounded-xl bg-card border border-border p-5 space-y-3">
-      <h2 class="text-base font-semibold text-white">Panduan Singkat Flashing</h2>
-      <div class="grid sm:grid-cols-2 gap-4 text-sm text-gray-300">
-        <div class="p-3.5 rounded-lg bg-surface border border-border space-y-1.5">
-          <p class="font-semibold text-blue-400">1. Custom Kernel (AnyKernel3)</p>
-          <ol class="list-decimal list-inside space-y-1 text-gray-400">
-            <li>Backup <code class="text-gray-200">boot.img</code> &amp; <code class="text-gray-200">dtbo.img</code> bawaan ROM.</li>
-            <li>Reboot ke custom recovery (OrangeFox / PBRP / TWRP).</li>
-            <li>Flash file <code class="text-gray-200">Eclipse-*.zip</code> atau <code class="text-gray-200">Zenith-*.zip</code> lalu reboot system.</li>
-            <li>Install module mount KernelSU Next sebelum module lain.</li>
-          </ol>
+    <section class="rounded-2xl border border-border bg-surface backdrop-blur-md p-5 space-y-3">
+      <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+        <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+        Quick Flashing &amp; Safety Reference
+      </h3>
+      <div class="grid sm:grid-cols-2 gap-3 text-xs text-slate-400 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-950/60 border border-border">
+          <div class="font-semibold text-slate-200 mb-1">Kernel ZIP (AnyKernel3)</div>
+          Backup <code class="text-sky-300 font-mono">boot.img</code> &amp; <code class="text-sky-300 font-mono">dtbo.img</code> first. Flash ZIP via OrangeFox/PBRP/TWRP, then reboot system. For KernelSU Next, install <code class="text-sky-300 font-mono">meta-overlayfs</code> / <code class="text-sky-300 font-mono">magic_mount</code> first.
         </div>
-        <div class="p-3.5 rounded-lg bg-surface border border-border space-y-1.5">
-          <p class="font-semibold text-emerald-400">2. Custom Recovery (.img / .zip)</p>
-          <ol class="list-decimal list-inside space-y-1 text-gray-400">
-            <li>File <code class="text-gray-200">.zip</code>: Flash via recovery aktif lalu pilih <em>Reboot Recovery</em>.</li>
-            <li>File <code class="text-gray-200">.img</code> via Fastboot: <code class="text-gray-200">fastboot flash recovery nama.img</code></li>
-            <li>Lalu jalankan <code class="text-gray-200">fastboot reboot recovery</code>.</li>
-          </ol>
+        <div class="p-3.5 rounded-xl bg-slate-950/60 border border-border">
+          <div class="font-semibold text-slate-200 mb-1">Recovery IMG / ZIP</div>
+          Flash <code class="text-emerald-300 font-mono">.zip</code> directly from existing recovery, or flash <code class="text-emerald-300 font-mono">.img</code> via Fastboot (<code class="text-slate-300 font-mono">fastboot flash boot your-recovery.img</code>) and reflash ramdisk/OrangeFox if flashing stock ROM.
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-border mt-12 py-6 text-center text-xs text-gray-500">
-    Maintained by <span id="footer-maintainer" class="text-gray-300 font-medium"></span> • Flash at your own risk.
+  <footer class="relative z-10 border-t border-border mt-12 py-6 text-center text-xs text-slate-400">
+    Maintained by <span id="footer-maintainer" class="text-slate-200 font-medium">youthfx</span> • Redmi Note 10S / POCO M5s (<code class="font-mono text-slate-300">rosemary</code>)
   </footer>
 
-  <script src="./data.js"></script>
-  <script>
-    let currentFilter = 'all';
-    let searchQuery = '';
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    function initHeader() {
-      document.getElementById('site-title').textContent = SITE_CONFIG.brandName;
-      document.getElementById('site-tagline').textContent = SITE_CONFIG.tagline;
-      document.getElementById('warning-text').textContent = SITE_CONFIG.warningBanner;
-      document.getElementById('github-link').href = SITE_CONFIG.githubUrl;
-      document.getElementById('telegram-link').href = SITE_CONFIG.telegramUrl;
-      document.getElementById('footer-maintainer').textContent = SITE_CONFIG.maintainer;
-
-      document.getElementById('count-all').textContent = RELEASES.length;
-      document.getElementById('count-kernel').textContent = RELEASES.filter(r => r.category === 'kernel').length;
-      document.getElementById('count-recovery').textContent = RELEASES.filter(r => r.category === 'recovery').length;
-    }
-
-    function copySha(sha, btn) {
-      navigator.clipboard.writeText(sha).then(() => {
-        const original = btn.textContent;
-        btn.textContent = 'Copied!';
-        btn.classList.add('text-emerald-400', 'border-emerald-500/40');
-        setTimeout(() => {
-          btn.textContent = original;
-          btn.classList.remove('text-emerald-400', 'border-emerald-500/40');
-        }, 1600);
-      });
-    }
-
-    function renderReleases() {
-      const container = document.getElementById('releases-container');
-      const q = searchQuery.toLowerCase().trim();
-
-      const filtered = RELEASES.filter(item => {
-        const matchCat = currentFilter === 'all' || item.category === currentFilter;
-        const haystack = [
-          item.title, item.version, item.device, item.badge,
-          item.androidSupport, item.notes || '', ...(item.highlights || [])
-        ].join(' ').toLowerCase();
-        return matchCat && (!q || haystack.includes(q));
-      });
-
-      if (!filtered.length) {
-        container.innerHTML = `
-          <div class="rounded-xl bg-card border border-border p-8 text-center text-sm text-gray-400">
-            Tidak ada rilis yang cocok dengan filter atau kata kunci tersebut.
-          </div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(item => {
-        const isKernel = item.category === 'kernel';
-        const catColor = isKernel
-          ? 'bg-blue-500/15 text-blue-400 border-blue-500/30'
-          : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
-        const dlLabel = item.downloadUrl.toLowerCase().endsWith('.img') ? 'Download IMG' : 'Download ZIP';
-
-        return `
-          <article class="rounded-xl bg-card border border-border hover:border-gray-600 transition p-5 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2 py-0.5 text-[11px] font-semibold uppercase rounded border ${catColor}">
-                    ${item.category}
-                  </span>
-                  <span class="px-2 py-0.5 text-[11px] font-medium rounded bg-surface border border-border text-gray-300">
-                    ${item.badge}
-                  </span>
-                  <span class="text-xs text-gray-500">${item.date} • ${item.size}</span>
-                </div>
-                <h3 class="text-lg font-bold text-white">${item.title}</h3>
-                <p class="text-xs text-gray-400">
-                  Version: <code class="text-gray-200">${item.version}</code> •
-                  Device: <span class="text-gray-300">${item.device}</span> •
-                  Target: <span class="text-gray-300">${item.androidSupport}</span>
-                </p>
-              </div>
-
-              <div class="flex items-center gap-2 shrink-0">
-                ${item.mirrorUrl ? `
-                  <a href="${item.mirrorUrl}" target="_blank" rel="noopener"
-                     class="px-3.5 py-2 rounded-lg text-sm font-medium bg-surface border border-border hover:border-gray-500 transition">
-                    Mirror
-                  </a>` : ''}
-                <a href="${item.downloadUrl}" target="_blank" rel="noopener"
-                   class="px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">
-                  ${dlLabel}
-                </a>
-              </div>
-            </div>
-
-            <ul class="space-y-1 text-sm text-gray-300 list-disc list-inside">
-              ${item.highlights.map(h => `<li>${h}</li>`).join('')}
-            </ul>
-
-            <div class="pt-2 border-t border-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-gray-500 shrink-0">SHA256:</span>
-                <code class="truncate text-gray-400 bg-surface px-2 py-1 rounded border border-border">${item.sha256}</code>
-                <button onclick="copySha('${item.sha256}', this)"
-                        class="shrink-0 px-2.5 py-1 rounded bg-surface border border-border text-gray-300 hover:text-white transition">
-                  Copy
-                </button>
-              </div>
-              ${item.notes ? `<span class="text-gray-400 italic">${item.notes}</span>` : ''}
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('bg-blue-600', 'text-white');
-          b.classList.add('text-gray-400');
-        });
-        btn.classList.add('bg-blue-600', 'text-white');
-        btn.classList.remove('text-gray-400');
-        currentFilter = btn.dataset.filter;
-        renderReleases();
-      });
-    });
-
-    document.getElementById('search-input').addEventListener('input', e => {
-      searchQuery = e.target.value;
-      renderReleases();
-    });
-
-    initHeader();
-    renderReleases();
-  </script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
