@@ -104,6 +104,7 @@ function renderReleases({ animate = true } = {}) {
       item.id,
       item.title,
       item.version,
+      item.author,
       item.badge,
       item.device,
       item.androidSupport,
@@ -159,6 +160,10 @@ function renderReleases({ animate = true } = {}) {
          </span>`
       : '';
 
+    const authorHtml = item.author && item.author.trim()
+      ? `<span class="mx-1.5 text-slate-600">•</span>Author: <span class="text-sky-300 font-medium">${item.author}</span>`
+      : '';
+
     const highlightsHtml = (item.highlights || []).map(h =>
       `<li class="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
          <span class="mt-1.5 h-1.5 w-1.5 rounded-full ${isKernel ? 'bg-sky-400' : 'bg-emerald-400'} shrink-0"></span>
@@ -187,6 +192,7 @@ function renderReleases({ animate = true } = {}) {
             <h2 class="text-base sm:text-lg font-bold text-white tracking-tight">${item.title}</h2>
             <p class="text-xs text-slate-400">
               Version: <code class="font-mono text-slate-200">${item.version}</code>
+              ${authorHtml}
               <span class="mx-1.5 text-slate-600">•</span>
               Target: <span class="text-slate-300">${item.androidSupport}</span>
             </p>
